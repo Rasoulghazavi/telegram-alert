@@ -1,4 +1,4 @@
-name: TSE Alert .Workflow
+name: TSE Alert Workflow
 
 on:
   schedule:
