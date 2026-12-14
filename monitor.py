@@ -213,13 +213,13 @@ CUSTOM_SYMBOLS = [
 
 # --- تنظیمات پیش‌صف خرید ---
 MIN_AVG_1M_VOLUME = 1_000_000
-PRE_QUEUE_VOL_MULT = 1.2  # شروع تجمع حجم قبل از اوج گرفتن
-FULL_SPIKE_VOL_MULT = 1.5  # جهش پرشتاب حجم
-EARLY_INFLOW_THRESHOLD = 100_000_000  # ورود پول زودهنگام
-HEAVY_INFLOW_THRESHOLD = 500_000_000  # ورود سنگین پول
-HEAVY_OUTFLOW_THRESHOLD = 500_000_000  # خروج پول سنگین
-MIN_CAPITA_RATIO = 1.08  # برتری سرانه خریدار حقیقی
-MAX_PCT_FOR_PRE_QUEUE = 4.5  # هنوز به سقف قیمتی نزدیک نشده
+PRE_QUEUE_VOL_MULT = 1.2
+FULL_SPIKE_VOL_MULT = 1.5
+EARLY_INFLOW_THRESHOLD = 100_000_000
+HEAVY_INFLOW_THRESHOLD = 500_000_000
+HEAVY_OUTFLOW_THRESHOLD = 500_000_000
+MIN_CAPITA_RATIO = 1.08
+MAX_PCT_FOR_PRE_QUEUE = 4.5
 
 
 def send_telegram(text: str) -> None:
@@ -235,6 +235,8 @@ def send_telegram(text: str) -> None:
 def main() -> None:
   symbols = list(dict.fromkeys(CUSTOM_SYMBOLS))
   alerts = []
+  checked_count = 0
+  skipped_count = 0
 
   for sym in symbols:
     try:
@@ -243,6 +245,7 @@ def main() -> None:
       client_df = ticker.client_types
 
       if df is None or len(df) < 67 or client_df is None or client_df.empty:
+        skipped_count += 1
         continue
 
       vol_today = float(df["volume"].iloc[-1] or 0)
@@ -250,7 +253,10 @@ def main() -> None:
       avg_3m = float(df["volume"].iloc[-66:-1].mean() or 0)
 
       if avg_1m < MIN_AVG_1M_VOLUME:
+        skipped_count += 1
         continue
+
+      checked_count += 1
 
       close_today = float(df["close"].iloc[-1] or 0)
       close_prev = float(df["close"].iloc[-2] or 0)
@@ -304,7 +310,13 @@ def main() -> None:
           f"• سرانه خرید: {int(buy_capita):,} | فروش: {int(sell_capita):,} (نسبت: {capita_ratio:.2f})"
       )
     except Exception:
+      skipped_count += 1
       continue
+
+  print(
+      f"Summary -> Total: {len(symbols)} | Checked: {checked_count} | "
+      f"Skipped/Error: {skipped_count} | Alerts: {len(alerts)}"
+  )
 
   if alerts:
     chunk = ""
