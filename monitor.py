@@ -5,31 +5,221 @@ import pytse_client as tse
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-SYMBOLS = [
-    # نمادهای قبلی
-    "خودرو",
-    "خساپا",
+CUSTOM_SYMBOLS = [
+    # فلزات و معادن
     "فولاد",
     "فملی",
-    "شستا",
-    "وبملت",
-    # نمادهای درخواستی شما
+    "فخوز",
+    "کاوه",
+    "هرمز",
+    "ارفع",
+    "فجر",
+    "فایرا",
     "فسپا",
-    "اطلس",
-    "سیمکات",
-    "اکتان",
-    "احیا",
-    # نمادهای شاخص و پرتراکنش اضافه شده
-    "فارس",
-    "وغدیر",
-    "شپنا",
-    "کچاد",
+    "کویر",
     "کگل",
-    "رمپنا",
+    "کچاد",
+    "ومعادن",
+    "کگهر",
+    "کنور",
+    "کروی",
+    "فزرین",
+    "کاما",
+    "کبافق",
+    "اپال",
+    "فاذر",
+    "فنفت",
+    # پالایشی و پتروشیمی
+    "نوری",
+    "پارس",
+    "زاگرس",
+    "شپدیس",
+    "جم",
+    "مارون",
+    "آریا",
+    "بوعلی",
+    "شاراک",
+    "شگویا",
+    "شپنا",
+    "شبندر",
+    "شتران",
+    "شبریز",
+    "شاوان",
+    "شراز",
+    "شبهرن",
+    "شپاکسا",
+    "شگل",
+    "شکام",
+    "شمواد",
+    "شملی",
+    "شلعاب",
+    # بانکی، هلدینگ و سرمایه‌گذاری
+    "وبملت",
+    "وتجارت",
+    "وبصادر",
+    "وپاسار",
+    "ونوین",
+    "سامان",
+    "وپست",
+    "وکار",
+    "دی",
+    "وسینا",
+    "وغدیر",
+    "وصندوق",
+    "وامید",
+    "وبانک",
+    "تاصیکو",
+    "شستا",
+    "پارسان",
+    "سرمایه",
+    "وسبحان",
+    "وصنعت",
+    # سیمان
+    "ستران",
+    "سشرق",
+    "سفارس",
+    "سآبیک",
+    "سصوفی",
+    "ساروم",
+    "سغرب",
+    "سبجنو",
+    "سخاش",
+    "سکارون",
+    # دارویی، غذایی و کشاورزی
+    "دسبحان",
+    "دالبر",
+    "دتماد",
+    "تیپیکو",
+    "برکت",
+    "والبر",
+    "دکیمی",
+    "کیمیدارو",
+    "دفرا",
+    "دپارس",
+    "غکورش",
+    "غدانه",
+    "سپید",
+    "غمارگ",
+    "غشهداب",
+    "غپاک",
+    "غصینو",
+    "بهپاک",
+    "تبرک",
+    "غپینو",
+    "زفکا",
+    "زقیام",
+    "زگلدشت",
+    "زشگزا",
+    "زملارد",
+    "زبینا",
+    "تلیسه",
+    "زپارس",
+    "زشریف",
+    # خودرو و قطعه
+    "خودرو",
+    "خساپا",
+    "خگستر",
     "خپارس",
+    "خزامیا",
+    "خاور",
+    "خبهمن",
+    "خفنر",
+    "ختور",
+    "خکمک",
+    "خریخت",
+    "ختراک",
+    "خکار",
+    "خمحور",
+    "خنصیر",
+    "خشرق",
+    "ختوقا",
+    "خاذین",
+    "خچرخش",
+    "خوساز",
+    # پرداخت، فناوری و مخابرات
+    "آپ",
+    "آسان",
+    "پرداخت",
+    "رافزا",
+    "سیستم",
+    "مداران",
+    "سپیدار",
+    "رکیش",
+    "مفاخر",
+    "توسن",
+    # بیمه
+    "بپاس",
+    "البرز",
+    "آسیا",
+    "دانا",
+    "کوثر",
+    "ملت",
+    "پارسیان",
+    "وحکمت",
+    "نوین",
+    "میهن",
+    # نیروگاهی و برق
+    "بمپنا",
+    "ومپنا",
+    "بکهنوج",
+    "بزاگرس",
+    "دماوند",
+    "وهور",
+    "آبادا",
+    "بپیوند",
+    "بجهرم",
+    "بترانس",
+    "بکابل",
+    # حمل‌ونقل و لجستیک
+    "حکشتی",
+    "حتاید",
+    "حریل",
+    "حسینا",
+    "حگهر",
+    "حپرتو",
+    "حآسا",
+    "حآفرین",
+    "حخزر",
+    "حپارس",
+    # ساختمان و انبوه‌سازی
+    "ثامید",
+    "ثفارس",
+    "ثاخت",
+    "ثتران",
+    "ثپردیس",
+    "ثشاهد",
+    "ثنوسا",
+    "ثشرق",
+    "ثعمرا",
+    "ثرود",
+    # سایر صنایع، لاستیک، کاشی و شیشه
+    "پکرمان",
+    "پسهند",
+    "پتایر",
+    "پیزد",
+    "پاسا",
+    "کساوه",
+    "کپارس",
+    "کخاک",
+    "کترام",
+    "کچینی",
+    "تایرا",
+    "تپمپی",
+    "تکمبا",
+    "انتخاب",
+    "کتوکا",
+    "کسرام",
 ]
 
-MIN_AVG_1M_VOLUME = 5_000_000
+# --- تنظیمات پیش‌صف خرید ---
+MIN_AVG_1M_VOLUME = 1_000_000
+PRE_QUEUE_VOL_MULT = 1.2  # شروع تجمع حجم قبل از اوج گرفتن
+FULL_SPIKE_VOL_MULT = 1.5  # جهش پرشتاب حجم
+EARLY_INFLOW_THRESHOLD = 100_000_000  # ورود پول زودهنگام
+HEAVY_INFLOW_THRESHOLD = 500_000_000  # ورود سنگین پول
+HEAVY_OUTFLOW_THRESHOLD = 500_000_000  # خروج پول سنگین
+MIN_CAPITA_RATIO = 1.08  # برتری سرانه خریدار حقیقی
+MAX_PCT_FOR_PRE_QUEUE = 4.5  # هنوز به سقف قیمتی نزدیک نشده
 
 
 def send_telegram(text: str) -> None:
@@ -43,19 +233,22 @@ def send_telegram(text: str) -> None:
 
 
 def main() -> None:
+  symbols = list(dict.fromkeys(CUSTOM_SYMBOLS))
   alerts = []
-  for sym in SYMBOLS:
+
+  for sym in symbols:
     try:
       ticker = tse.Ticker(sym)
       df = ticker.history
       client_df = ticker.client_types
 
-      if df is None or len(df) < 22 or client_df is None or client_df.empty:
+      if df is None or len(df) < 67 or client_df is None or client_df.empty:
         continue
 
       vol_today = float(df["volume"].iloc[-1] or 0)
-      vol_prev = float(df["volume"].iloc[-2] or 0)
       avg_1m = float(df["volume"].iloc[-22:-1].mean() or 0)
+      avg_3m = float(df["volume"].iloc[-66:-1].mean() or 0)
+
       if avg_1m < MIN_AVG_1M_VOLUME:
         continue
 
@@ -74,23 +267,56 @@ def main() -> None:
       sell_capita = (sell_val / sell_cnt) if sell_cnt else 0
       capita_ratio = (buy_capita / sell_capita) if sell_capita else 0
 
-      if net_money > 0 and vol_today > avg_1m and vol_today > vol_prev:
-        warn = (
-            "\n⚠️ سرانه خرید از فروش کمتر است" if capita_ratio < 1.0 else ""
-        )
-        alerts.append(
-            f"🟢 <b>{sym}</b> | تغییر قیمت: {pct:+.2f}%\n"
-            f"• حجم امروز: {int(vol_today):,} (دیروز: {int(vol_prev):,})\n"
-            f"• میانگین ۱ ماهه: {int(avg_1m):,}\n"
-            f"• ورود پول حقیقی: {int(net_money):,}\n"
-            f"• سرانه خرید: {int(buy_capita):,} (نسبت: {capita_ratio:.2f})"
-            f"{warn}"
-        )
+      vol_ratio_1m = (vol_today / avg_1m) if avg_1m else 0
+      vol_ratio_3m = (vol_today / avg_3m) if avg_3m else 0
+
+      pre_queue_buy = (
+          net_money >= EARLY_INFLOW_THRESHOLD
+          and vol_today >= PRE_QUEUE_VOL_MULT * avg_1m
+          and vol_today > avg_3m
+          and capita_ratio >= MIN_CAPITA_RATIO
+          and 0 < pct <= MAX_PCT_FOR_PRE_QUEUE
+      )
+      vol_spike_1_5x = vol_today >= (FULL_SPIKE_VOL_MULT * avg_1m)
+      heavy_inflow = net_money >= HEAVY_INFLOW_THRESHOLD
+      money_outflow = net_money < 0 and abs(net_money) >= HEAVY_OUTFLOW_THRESHOLD
+
+      if not (pre_queue_buy or vol_spike_1_5x or heavy_inflow or money_outflow):
+        continue
+
+      tags = []
+      if pre_queue_buy:
+        tags.append("🎯 کمین پیش‌صف خرید")
+      if heavy_inflow:
+        tags.append("💰 ورود سنگین پول")
+      if vol_spike_1_5x:
+        tags.append(f"🚀 جهش حجم ({vol_ratio_1m:.2f}x ماهانه)")
+      if money_outflow:
+        tags.append("🔻 خروج پول")
+
+      flow_label = "ورود پول حقیقی" if net_money >= 0 else "خروج پول حقیقی"
+      alerts.append(
+          f"<b>{sym}</b> | تغییر قیمت: {pct:+.2f}%\n"
+          f"• وضعیت: {' | '.join(tags)}\n"
+          f"• حجم امروز: {int(vol_today):,} ({vol_ratio_1m:.2f}x ماهانه | {vol_ratio_3m:.2f}x سه ماهه)\n"
+          f"• میانگین ۱ ماهه: {int(avg_1m):,} | ۳ ماهه: {int(avg_3m):,}\n"
+          f"• {flow_label}: {int(net_money):,}\n"
+          f"• سرانه خرید: {int(buy_capita):,} | فروش: {int(sell_capita):,} (نسبت: {capita_ratio:.2f})"
+      )
     except Exception:
       continue
 
   if alerts:
-    send_telegram("\n\n".join(alerts))
+    chunk = ""
+    for item in alerts:
+      candidate = f"{chunk}\n\n{item}" if chunk else item
+      if len(candidate) > 3800:
+        send_telegram(chunk)
+        chunk = item
+      else:
+        chunk = candidate
+    if chunk:
+      send_telegram(chunk)
 
 
 if __name__ == "__main__":
